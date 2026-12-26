@@ -570,7 +570,7 @@ a {
     top: 6vh;
     left: var(--gut);
     right: var(--gut);
-    height: 18vh;
+    height: max(152px, 18vh);
     z-index: 15;
     pointer-events: none;
     overflow: hidden;
@@ -676,11 +676,11 @@ a {
      above the glass (translateZ) instead of pretending to via a shadow.
      top accounts for the bezel padding .phone__screen used to absorb. */
   position: absolute;
-  top: calc(var(--bezel) + 16px);
+  top: calc(var(--bezel) + 7px);
   left: 50%;
   transform: translateX(-50%) translateZ(18px);
-  width: 34%;
-  height: 28px;
+  width: 29%;
+  height: 22px;
   border-radius: 16px;
   background: radial-gradient(120% 160% at 30% 20%, #232326 0%, #000 70%);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 3px 6px rgba(0, 0, 0, 0.6);
@@ -801,63 +801,37 @@ a {
     transform: none;
   }
 }
-/* Real device screenshots/recordings (public/media/), cropped to drop the
-   system status bar. Shared by the intro sequence (.phone__shot) and the
-   per-feature screens (.phone__feature) — they differ only in ground
-   colour (shown briefly while the asset loads), below. */
+/* The captures omit the system status bar. Reserve space for the island
+   and caption so neither covers the app's controls. */
 .phone__shot,
 .phone__feature {
   position: absolute;
   inset: 0;
   opacity: 0;
   overflow: hidden;
+  background: #000;
   transition: opacity 0.35s ease;
-}
-/* Features carry their own identity colour; the intro shots stay neutral
-   — they're the app opening, not one feature among nine. */
-.phone__shot {
-  background: linear-gradient(160deg, #17171b 0%, #0c0c0e 55%, #050506 100%);
-}
-.phone__feature {
-  background: color-mix(in srgb, var(--fc, var(--accent)) 22%, #0a0a0b);
 }
 .phone__shot.is-shown,
 .phone__feature.is-shown {
   opacity: 1;
 }
 .phone__media {
-  /* Full bleed, no reserved gutter — the island sits on top of the
-     content the same way it does on a real device (apps render behind
-     it, they don't leave empty space for it). */
   position: absolute;
-  inset: 0;
+  top: 35px;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  height: calc(100% - 62px);
+  object-fit: contain;
   display: block;
-}
-/* Bottom scrim keeps the tag caption legible over busy screenshot
-   content instead of needing its own solid backing chip. */
-.phone__shot::after,
-.phone__feature::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 40%;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0) 100%);
-  pointer-events: none;
 }
 .phone__shot .tag,
 .phone__feature .tag {
   position: absolute;
-  left: 14px;
-  bottom: 14px;
-  z-index: 1;
+  inset: auto 0 10px;
+  text-align: center;
   font-family: var(--mono);
   font-size: 10.5px;
+  line-height: 1.2;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.92);

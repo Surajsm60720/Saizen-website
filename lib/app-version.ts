@@ -5,4 +5,4 @@
  * `APP_VERSION` in Surajsm60720/Saizen (`apps/web/src/lib/version.ts`) is newer.
  * Feature copy and changelogs are left alone.
  */
-export const APP_VERSION = '1.4.7';
+export const APP_VERSION = '1.5.0';

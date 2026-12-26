@@ -1,10 +1,10 @@
-import { forwardRef, type CSSProperties } from 'react';
+import Image from 'next/image';
+import { forwardRef } from 'react';
 
 export type ScreenMedia = { kind: 'image'; src: string } | { kind: 'video'; src: string; poster: string };
 
 export interface PhoneScreen {
   label: string;
-  color: string;
   media: ScreenMedia;
 }
 
@@ -37,10 +37,8 @@ interface PhoneFrameProps {
  * scroll-stepped opening captures), feature (one per Features row) and
  * tagline (the closing line, echoing the hero's own — its three lines
  * build up as `taglineLines` climbs with continued scroll, not on a
- * fixed timer). Real device screenshots/recordings (`public/media/`),
- * cropped to drop the system status bar and object-fit: cover'd to the
- * screen's aspect ratio — a bottom scrim keeps the `tag` caption legible
- * over busy content. Portrait only, no landscape flip.
+ * fixed timer). Portrait captures in `public/media/` sit between the
+ * camera cutout and the feature caption.
  */
 export const PhoneFrame = forwardRef<HTMLDivElement, PhoneFrameProps>(function PhoneFrame(
   { screens, introShots, introIndex, activeIndex, taglineLines, screenKind },
@@ -68,7 +66,7 @@ export const PhoneFrame = forwardRef<HTMLDivElement, PhoneFrameProps>(function P
             key={shot.label}
             className={`phone__shot${screenKind === 'intro' && index === introIndex ? ' is-shown' : ''}`}
           >
-            <img className="phone__media" src={shot.src} alt="" loading="lazy" />
+            <Image className="phone__media" src={shot.src} alt="" width={620} height={1261} />
             <span className="tag">{shot.label}</span>
           </div>
         ))}
@@ -76,9 +74,8 @@ export const PhoneFrame = forwardRef<HTMLDivElement, PhoneFrameProps>(function P
           <div
             key={screen.label}
             className={`phone__feature${screenKind === 'feature' && index === activeIndex ? ' is-shown' : ''}`}
-            style={{ '--fc': screen.color } as CSSProperties}
           >
-            {screen.media.kind === 'video' ? (
+            {screen.media.kind === 'video' && screenKind === 'feature' && index === activeIndex ? (
               <video
                 className="phone__media"
                 src={screen.media.src}
@@ -90,7 +87,13 @@ export const PhoneFrame = forwardRef<HTMLDivElement, PhoneFrameProps>(function P
                 preload="none"
               />
             ) : (
-              <img className="phone__media" src={screen.media.src} alt="" loading="lazy" />
+              <Image
+                className="phone__media"
+                src={screen.media.kind === 'video' ? screen.media.poster : screen.media.src}
+                alt=""
+                width={screen.media.kind === 'video' ? 480 : 620}
+                height={screen.media.kind === 'video' ? 976 : 1261}
+              />
             )}
             <span className="tag">{screen.label}</span>
           </div>

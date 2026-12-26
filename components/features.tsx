@@ -9,7 +9,7 @@ export function Features() {
       <div className="wrap">
         <div className="sec-head">
           <h2 className="sec-title">What is in the build</h2>
-          <p className="sec-lede">Everything below is shipping in v{APP_VERSION} and proven on a physical iPhone.</p>
+          <p className="sec-lede">Explore Saizen v{APP_VERSION} with sample titles and watch history.</p>
         </div>
         <div className="features-grid">
         <div className="rows rows--ledger">

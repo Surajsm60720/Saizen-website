@@ -4,23 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { PhoneFrame, type IntroShot, type PhoneScreen, type PhoneScreenKind, type ScreenMedia } from './phone-frame';
 import { features } from '@/lib/content';
 
-// Decorative per-feature identity colours — unrelated to the site's
-// light/dark accent token, same as the ink-convergence fragments already
-// don't reskin per theme. Cycles if there are ever more features than
-// colours.
-const COLORS = [
-  '#BC002D',
-  '#7A4FBE',
-  '#1E6FBE',
-  '#1E8F5F',
-  '#B8860B',
-  '#C24E2A',
-  '#2A7F8C',
-  '#8C2A5E',
-  '#5E7A2A',
-];
-
-// Real device captures (public/media/), keyed by the feature's own `en`
+// App captures (public/media/), keyed by the feature's own `en`
 // name so a reordering of lib/content.ts's features array can't silently
 // mismatch a screen with the wrong footage. Video vs. image per feature
 // was picked by whether the feature's value is fundamentally about
@@ -39,9 +23,8 @@ const FEATURE_MEDIA: Record<string, ScreenMedia> = {
   Appearance: { kind: 'video', src: '/media/appearance.mp4', poster: '/media/appearance-poster.webp' },
 };
 
-const SCREENS: PhoneScreen[] = features.map((feature, i) => ({
+const SCREENS: PhoneScreen[] = features.map((feature) => ({
   label: feature.en,
-  color: COLORS[i % COLORS.length],
   media: FEATURE_MEDIA[feature.en] ?? { kind: 'image', src: '/media/detail.webp' },
 }));
 
@@ -558,7 +541,7 @@ export function PhoneScrolly() {
               <span className="idx">{String(index + 1).padStart(2, '0')}</span> {feature.en}
             </p>
             <h3>{feature.title}</h3>
-            <p className="phone-card-m__body">{feature.body}</p>
+            <p className="phone-card-m__body">{feature.phoneCaption}</p>
           </div>
         ))}
       </div>
