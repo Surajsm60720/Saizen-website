@@ -1,0 +1,46 @@
+[
+  {
+    "id": "hstream",
+    "sourceName": "Hstream",
+    "scriptUrl": "https://saizen.vercel.app/modules/hstream.js",
+    "baseUrl": "https://hstream.moe",
+    "streamType": "MP4",
+    "status": "active",
+    "type": "anime",
+    "quality": "720p",
+    "nsfw": true
+  },
+  {
+    "id": "haho",
+    "sourceName": "Haho",
+    "scriptUrl": "https://saizen.vercel.app/modules/haho.js",
+    "baseUrl": "https://haho.moe",
+    "streamType": "MP4",
+    "status": "active",
+    "type": "anime",
+    "quality": "480p",
+    "nsfw": true
+  },
+  {
+    "id": "hentaimama",
+    "sourceName": "Hentaimama",
+    "scriptUrl": "https://saizen.vercel.app/modules/hentaimama.js",
+    "baseUrl": "https://hentaimama.io",
+    "streamType": "MP4",
+    "status": "active",
+    "type": "anime",
+    "quality": "HD",
+    "nsfw": true
+  },
+  {
+    "id": "hentaihaven",
+    "sourceName": "HentaiHaven",
+    "scriptUrl": "https://saizen.vercel.app/modules/hentaihaven.js",
+    "baseUrl": "https://hentaihaven.com",
+    "streamType": "HLS",
+    "status": "active",
+    "type": "anime",
+    "quality": "Auto",
+    "nsfw": true
+  }
+]
